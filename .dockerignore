@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.git
+.gitignore
+.DS_Store
+logs/
+data/db/
+data/kb/
+data/models/
+data/ml/
+data/processed/
+data/reports/
+
+# NOTE: data/raw/ is NOT ignored to allow demo datasets in the image

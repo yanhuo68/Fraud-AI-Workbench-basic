@@ -1,0 +1,230 @@
+/* styles/main.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #4A90E2;
+    --bg-color: #0E1117;
+    --secondary-bg-color: #1A1C23;
+    --warmer-bg: #1E1E1E;
+    /* Warmer charcoal for tables and cards */
+    --text-color: #E0E0E0;
+    --accent-color: #00D1B2;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --border-radius: 12px;
+}
+
+/* Global Styles */
+.stApp {
+    font-family: 'Inter', sans-serif !important;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Sidebar Styling */
+section[data-testid="stSidebar"] {
+    background-color: rgba(26, 28, 35, 0.9) !important;
+    backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Fix Sidebar Visibility */
+section[data-testid="stSidebar"] .stMarkdown,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span {
+    color: #E0E0E0 !important;
+}
+
+section[data-testid="stSidebar"] .stCaption {
+    color: #AAAAAA !important;
+}
+
+/* File Uploader Styling - Aggressive Overrides */
+[data-testid="stFileUploader"] {
+    background-color: var(--warmer-bg) !important;
+    border: 2px dashed rgba(255, 255, 255, 0.1) !important;
+    border-radius: var(--border-radius) !important;
+    padding: 1.5rem !important;
+}
+
+[data-testid="stFileUploader"]:hover {
+    border-color: var(--primary-color) !important;
+    background-color: rgba(74, 144, 226, 0.08) !important;
+}
+
+/* Reach into the inner dropzone layers */
+[data-testid="stFileUploaderDropzone"],
+[data-testid="stFileUploaderDropzone"]>div,
+.st-ae,
+.st-af,
+.st-ag {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+}
+
+[data-testid="stFileUploader"] section>button {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border-radius: 8px !important;
+}
+
+/* Selectbox Dropdown Contrast */
+div[data-baseweb="select"]>div {
+    background-color: #1A1C23 !important;
+    color: white !important;
+}
+
+li[role="option"] {
+    background-color: #1A1C23 !important;
+    color: white !important;
+}
+
+li[role="option"]:hover {
+    background-color: var(--primary-color) !important;
+}
+
+/* Header Styling */
+h1,
+h2,
+h3 {
+    font-weight: 700 !important;
+    letter-spacing: -0.5px !important;
+    color: #FFFFFF !important;
+}
+
+.main-header {
+    background: linear-gradient(90deg, #4A90E2 0%, #00D1B2 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 3rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+/* Card / Container Styling */
+div.stVerticalBlock>div[style*="flex-direction: column"]>div {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 1rem;
+}
+
+/* Button Styling */
+.stButton>button {
+    border-radius: var(--border-radius) !important;
+    border: none !important;
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 0.6rem 1.2rem !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+.stButton>button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 12px rgba(74, 144, 226, 0.3) !important;
+    background-color: #357ABD !important;
+}
+
+/* Input Styling */
+.stTextInput>div>div>input,
+.stTextArea>div>div>textarea,
+.stSelectbox>div>div>div {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+}
+
+.stTextInput>div>div>input:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2) !important;
+}
+
+/* Dataframe & Table Styling - Aggressive Overrides */
+[data-testid="stDataFrame"],
+.stTableCell,
+.stTable,
+div[data-testid="stTable"] {
+    background-color: var(--warmer-bg) !important;
+    border-radius: var(--border-radius) !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Force dark theme on the Glide Data Grid background */
+div[data-testid="stDataFrame"]>div {
+    background-color: var(--warmer-bg) !important;
+}
+
+/* Ensure table headers and cells match theme */
+.stTable [data-testid="stException"] {
+    background-color: rgba(255, 75, 75, 0.05) !important;
+    border-left: 5px solid #FF4B4B !important;
+    border-radius: 4px !important;
+}
+
+/* Workflow Visualizer Graph Styling */
+.workflow-graph-container {
+    background-color: #FFFFFF !important;
+    /* Base for filter */
+    padding: 2rem !important;
+    border-radius: var(--border-radius) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    margin-bottom: 2rem !important;
+}
+
+/* Invert the PNG to make it dark-theme friendly if it has a white bg */
+.workflow-graph-container img {
+    filter: invert(0.9) hue-rotate(180deg) !important;
+    mix-blend-mode: multiply !important;
+}
+
+.stTable thead tr th {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+.stTable tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Glide Data Grid (Streamlit Dataframe) subtle tweaks */
+iframe[title="streamlit_gsheets.gsheets_connection.GSheetsConnection"] {
+    border-radius: var(--border-radius) !important;
+}
+
+/* Tabs Styling */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background-color: transparent !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    height: 40px !important;
+    white-space: pre-wrap !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 8px 8px 0 0 !important;
+    color: #888 !important;
+    border: 1px solid transparent !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: rgba(74, 144, 226, 0.1) !important;
+    color: var(--primary-color) !important;
+    border-bottom: 2px solid var(--primary-color) !important;
+}
+
+/* Success/Info/Warning Messages */
+div[data-testid="stNotification"] {
+    border-radius: var(--border-radius) !important;
+    border: none !important;
+}
